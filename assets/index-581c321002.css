@@ -2,3 +2,5 @@
 
 /* Photo-free profile layouts. */
 .hero-grid{grid-template-columns:minmax(0,1fr)}.hero-grid>div{max-width:900px}.resume-head.with-photo{display:block;grid-template-columns:1fr}
+
+.book-link{display:inline-block;margin-top:8px;padding:6px 0;color:#36598a;text-decoration:underline;text-underline-offset:4px;font-size:16px;line-height:1.7}.book-link:hover{color:#16243a}.book-link:focus-visible{outline:2px solid #36598a;outline-offset:4px}
