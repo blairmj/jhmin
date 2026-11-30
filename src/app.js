@@ -16,11 +16,22 @@ function readPreference() {
   return "ko";
 }
 
-function translateData(value, lang) {
-  if (typeof value === "string") return lang === "en" ? english[value] ?? value : value;
+function englishPeriod(value) {
+  if (!/^\d{4}(?:\.\d{2})?(?:\s*~\s*(?:\d{4}(?:\.\d{2})?)?)?$/.test(value)) return value;
+  const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const date = part => {
+    if (!part) return "present";
+    const [year, month] = part.split(".");
+    return month ? months[Number(month) - 1] + " " + year : year;
+  };
+  return value.split("~").map(part => date(part.trim())).join("–");
+}
+
+function translateData(value, lang, field) {
+  if (typeof value === "string") return lang === "en" ? english[value] ?? (field === "period" ? englishPeriod(value) : value) : value;
   if (Array.isArray(value)) return value.map(item => translateData(item, lang));
   if (value && typeof value === "object") {
-    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, translateData(item, lang)]));
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, translateData(item, lang, key)]));
   }
   return value;
 }
@@ -56,7 +67,7 @@ function LanguageProvider({ children }) {
     document.documentElement.lang = lang;
     document.title = lang === "en" ? "Jihyun Min | Portfolio" : "Jihyun Min";
     const description = lang === "en"
-      ? "Explore Jihyun Min's career, projects, education, writing, and teaching in mathematics, coding, and AI learning content."
+      ? "Learning content and EdTech projects by Jihyun Min, spanning mathematics textbooks, coding curricula and AI learning tools."
       : "수학·코딩·AI 교육 콘텐츠를 만들어 온 민지현의 경력, 프로젝트, 학력과 저술 활동을 소개합니다.";
     for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
       document.querySelector(selector)?.setAttribute("content", description);
@@ -150,9 +161,9 @@ function Career() {
     h(PageHead, {
       eyebrow: "Work Experience",
       title: t("경력"),
-      lead: data.profile.career + (lang === "en"
-        ? " — From online question banks to mathematics and coding textbooks and AI learning services"
-        : " — 온라인 문제은행에서 수학 · 코딩 교재, AI 교육서비스까지")
+      lead: lang === "en"
+        ? "Over 18 years creating learning materials and digital products, from online question banks and textbooks to AI tutoring tools."
+        : data.profile.career + " — 온라인 문제은행에서 수학 · 코딩 교재, AI 교육서비스까지"
     }),
     h("section", { className: "section" },
       h("div", { className: "inner read" },
@@ -229,7 +240,7 @@ function Projects() {
 }
 
 function Writing() {
-  const { t, data } = useLanguage();
+  const { lang, t, data } = useLanguage();
   const textbookList = (label, items) => h("ul", { className: "dots textbook-list", "aria-label": t(label) },
     items.map(title => h("li", { key: title }, t(title)))
   );
@@ -258,7 +269,7 @@ function Writing() {
             )
           ),
           h("li", null,
-            h("span", { className: "period" }, "2026 ~"),
+            h("span", { className: "period" }, lang === "en" ? "2026–present" : "2026 ~"),
             h("div", null,
               h("h3", null, t("인공지능 원리 및 활용 교재")),
               h("p", { className: "train-org" }, t("경인교육대학교 · 교재 집필 참여 중"))
