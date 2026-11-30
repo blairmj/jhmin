@@ -1,0 +1,70 @@
+/* Bilingual navigation and English text sizing, using the existing design tokens. */
+.nav-inner { gap: 20px; }
+.nav-menu { margin-left: auto; }
+.card-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.toc { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.language-switch {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg-alt);
+}
+.language-switch a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.language-switch a[aria-current="page"] { background: var(--ink); color: #fff; }
+.language-switch a:hover:not([aria-current="page"]) { background: var(--accent-soft); }
+.language-switch a:focus-visible, .nav-toggle:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.skip-link { position: fixed; top: -100px; left: 16px; z-index: 100; padding: 12px 18px; background: var(--ink); color: #fff; border-radius: 8px; }
+.skip-link:focus { top: 8px; }
+html[lang="en"] .hero-name { font-size: clamp(38px, 6vw, 64px); }
+html[lang="en"] .hero-summary { max-width: 980px; }
+html[lang="en"] .proj-overview div { grid-template-columns: 135px minmax(0,1fr); }
+html[lang="en"] .card-title, html[lang="en"] .project h2 { overflow-wrap: anywhere; }
+html[lang="en"] .train-list > li { grid-template-columns: 190px minmax(0,1fr); }
+@media (max-width: 960px) {
+  .nav-inner { gap: 12px; }
+  .nav-menu { gap: 4px; }
+  .nav-menu a { padding-left: 9px; padding-right: 9px; }
+}
+@media (max-width: 760px) {
+  .nav-inner { flex-wrap: wrap; gap: 8px; padding-top: 10px; padding-bottom: 10px; }
+  .brand { margin-right: auto; }
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; order: 3; }
+  .language-switch { order: 2; }
+  .language-switch a { padding-left: 8px; padding-right: 8px; }
+  .nav-menu { display: none; width: 100%; flex-basis: 100%; order: 4; margin-left: 0; }
+  .nav-menu.open { display: flex; flex-wrap: wrap; position: static; padding: 6px 0 0; border: 0; box-shadow: none; }
+  .nav-menu a { flex: 1 1 auto; text-align: center; font-size: 14px; }
+  html[lang="en"] .section-row { flex-wrap: wrap; gap: 4px 16px; margin-bottom: 24px; }
+  html[lang="en"] .section-row .section-title { margin-bottom: 0; }
+}
+@media (max-width: 720px) {
+  html[lang="en"] .proj-overview div { grid-template-columns: minmax(0,1fr); }
+  html[lang="en"] .train-list > li { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 380px) {
+  .nav-inner { gap: 6px; }
+  .brand-name { font-size: 18px; }
+  .nav-toggle { padding-left: 8px; padding-right: 8px; }
+}
+@media print { .language-switch, .skip-link { display: none !important; } }
+
