@@ -155,6 +155,23 @@ function Home() {
   );
 }
 
+function ResumeEntries({ title, items }) {
+  const { t } = useLanguage();
+  return h(React.Fragment, null,
+    h("h2", { className: "section-title gap" }, t(title)),
+    h("ul", { className: "train-list" }, items.map((item, index) =>
+      h("li", { key: index },
+        h("span", { className: "period" }, item.period),
+        h("div", null,
+          h("h3", null, item.title),
+          item.org && h("p", { className: "train-org" }, item.org),
+          item.note && h("p", { className: "train-org" }, item.note)
+        )
+      )
+    ))
+  );
+}
+
 function Career() {
   const { lang, t, data } = useLanguage();
   return h(React.Fragment, null,
@@ -183,7 +200,8 @@ function Career() {
               ))
             )
           )
-        ))
+        )),
+        h(ResumeEntries, { title: "정부과제 및 산학협력", items: data.collaborations })
       )
     )
   );
@@ -251,6 +269,15 @@ function Writing() {
         h("h2", { className: "section-title" }, t("저술 및 강의")),
         h("ul", { className: "train-list" },
           h("li", null,
+            h("span", { className: "period" }, t("2026.11.30 ~ 2027.02.05 (진행 중)")),
+            h("div", null,
+              h("h3", null, t("서울대학교 언어교육원"), " / ", t("IT 강사")),
+              h("p", { className: "train-org" }, t("한국어교육센터")),
+              h("p", { className: "train-org" }, t("말레이시아 정부 초청 장학생 대상 Python 및 AI 강의")),
+              h("p", { className: "train-org" }, t("학습자의 이해 수준에 맞춰 개념을 설명하고 실습을 지도합니다."))
+            )
+          ),
+          h("li", null,
             h("span", { className: "period" }, t("코딩교육")),
             h("div", null,
               h("h3", null, t("코딩 교재 기획·집필 및 강의")),
@@ -303,7 +330,10 @@ function Writing() {
             ),
             h("span", null)
           )
-        ))
+        )),
+        h(ResumeEntries, { title: "자격증", items: data.certifications }),
+        h(ResumeEntries, { title: "어학", items: data.languages }),
+        h(ResumeEntries, { title: "교육 이수", items: data.training })
       )
     )
   );
