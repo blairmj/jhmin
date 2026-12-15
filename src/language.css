@@ -68,3 +68,7 @@ html[lang="en"] .train-list > li { grid-template-columns: 190px minmax(0,1fr); }
 }
 @media print { .language-switch, .skip-link { display: none !important; } }
 
+
+/* Distinct sections on the detailed experience page. */
+.career-group + .career-group { margin-top: 56px; }
+.career-group .job-main h3 { font-size: 24px; }

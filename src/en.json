@@ -310,8 +310,6 @@
   "말레이시아 정부 초청 장학생 대상 Python 및 AI 강의": "Python and AI classes for Malaysian government-sponsored students",
   "Python 및 AI 강의": "Python and AI instruction",
   "말레이시아 정부 초청 장학생을 대상으로 Python 및 AI를 강의하고 있습니다.": "Teaching Python and AI to Malaysian government-sponsored students.",
-  "개념 설명과 실습 지도": "Concepts and hands-on learning",
-  "학습자의 이해 수준에 맞춰 개념을 설명하고 실습을 지도합니다.": "Explaining concepts and guiding practical exercises at a level appropriate to the learners.",
   "에듀테크 제품 쇼핑몰 올에듀몰의 고객 문의 유형, FAQ, 상품 탐색 조건과 응답용 데이터 항목을 정리했습니다. 버튼·자연어 입력 상담 시나리오, 상세 페이지 이동·상담원 연결 흐름을 설계하고 웹사이트·카카오 비즈니스 채널 적용을 협의·검토했습니다.": "Planned the FAQ, product-search criteria and response data for AllEdu Mall, an EdTech product shopping site. Designed button-based and natural-language conversations, product-page links and agent handoffs, and coordinated their implementation on the website and Kakao Business channel.",
   "KOICA 나이지리아 교육사업 제안 준비 PM으로 해외 에듀테크 기업을 발굴하고 협력 방안을 협의해 MOU를 작성했습니다. 베트남 STEM 교육사업 제안의 조사연구원으로 참여했으며, KEIT K-OpenBadge 서비스 플랫폼 개발·실증 과제에 참여연구원으로 참여했습니다.": "As PM for a proposed KOICA education project in Nigeria, identified overseas EdTech partners, discussed collaboration and drafted an MOU. Also contributed research to a proposed STEM education project in Vietnam and participated in KEIT’s K-OpenBadge platform development and demonstration project.",
   "정부과제 수행": "Government Project Delivery",
@@ -349,5 +347,8 @@
   "2023.02.11": "Feb 11, 2023",
   "KOICA": "KOICA",
   "타임교육C&P": "TIME Education C&P",
-  "타임교육 및 계열사": "TIME Education and affiliates"
+  "타임교육 및 계열사": "TIME Education and affiliates",
+  "인터랙티브 이북을 활용해 개념 이해와 실습 완성도를 높입니다.": "Using interactive e-books to support conceptual understanding and more complete hands-on work.",
+  "실무 경력": "Professional Experience",
+  "교육 경력": "Teaching Experience"
 }

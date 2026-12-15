@@ -174,21 +174,11 @@ function ResumeEntries({ title, items }) {
 
 function Career() {
   const { lang, t, data } = useLanguage();
-  return h(React.Fragment, null,
-    h(PageHead, {
-      eyebrow: "Work Experience",
-      title: t("경력"),
-      lead: lang === "en"
-        ? "Over 18 years creating learning materials and digital products, from online question banks and textbooks to AI tutoring tools."
-        : data.profile.career + " — 온라인 문제은행에서 수학 · 코딩 교재, AI 교육서비스까지"
-    }),
-    h("section", { className: "section" },
-      h("div", { className: "inner read" },
-        h("ol", { className: "timeline" }, data.careers.map(job =>
+  const timeline = jobs => h("ol", { className: "timeline" }, jobs.map(job =>
           h("li", { key: job.id, id: job.id, className: "job" },
             h("div", { className: "job-side" }, h("p", { className: "period" }, job.period)),
             h("div", { className: "job-main" },
-              h("h2", null, job.org),
+              h("h3", null, job.org),
               [job.team, job.role].filter(Boolean).length > 0 &&
                 h("p", { className: "job-role" }, [job.team, job.role].filter(Boolean).join(" · ")),
               job.summary && h("p", { className: "sent" }, sentenceLines(job.summary)),
@@ -200,7 +190,26 @@ function Career() {
               ))
             )
           )
-        )),
+        ));
+  return h(React.Fragment, null,
+    h(PageHead, {
+      eyebrow: "Experience",
+      title: t("경력"),
+      lead: lang === "en"
+        ? "Over 18 years creating learning materials and digital products, from online question banks and textbooks to AI tutoring tools."
+        : data.profile.career + " — 온라인 문제은행에서 수학 · 코딩 교재, AI 교육서비스까지"
+    }),
+    h("section", { className: "section" },
+      h("div", { className: "inner read" },
+        [
+          ["work", "실무 경력"],
+          ["teaching", "교육 경력"]
+        ].map(([kind, title]) =>
+          h("section", { key: kind, id: kind + "-experience", className: "career-group", "aria-label": t(title) },
+            h("h2", { className: "section-title" }, t(title)),
+            timeline(data.careers.filter(job => job.kind === kind))
+          )
+        ),
         h(ResumeEntries, { title: "정부과제 및 산학협력", items: data.collaborations })
       )
     )
@@ -274,7 +283,7 @@ function Writing() {
               h("h3", null, t("서울대학교 언어교육원"), " / ", t("IT 강사")),
               h("p", { className: "train-org" }, t("한국어교육센터")),
               h("p", { className: "train-org" }, t("말레이시아 정부 초청 장학생 대상 Python 및 AI 강의")),
-              h("p", { className: "train-org" }, t("학습자의 이해 수준에 맞춰 개념을 설명하고 실습을 지도합니다."))
+              h("p", { className: "train-org" }, t("인터랙티브 이북을 활용해 개념 이해와 실습 완성도를 높입니다."))
             )
           ),
           h("li", null,
