@@ -1,4 +1,4 @@
 User-agent: *
-Allow: /jhmin/
+Allow: /
 
-Sitemap: https://blairmj.github.io/jhmin/sitemap.xml
+Sitemap: https://blairmj.github.io/sitemap.xml
