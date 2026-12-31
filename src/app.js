@@ -65,10 +65,12 @@ function LanguageProvider({ children }) {
     setPreferred(lang);
     try { localStorage.setItem(storageKey, lang); } catch {}
     document.documentElement.lang = lang;
-    document.title = lang === "en" ? "Jihyun Min | Portfolio" : "Jihyun Min";
+    document.title = lang === "en"
+      ? "Jihyun Min (민지현) | AI & Mathematics Education Portfolio"
+      : "민지현 | 수학교육·AI교육·에듀테크 포트폴리오";
     const description = lang === "en"
       ? "Learning content and EdTech projects by Jihyun Min, spanning mathematics textbooks, coding curricula and AI learning tools."
-      : "수학·코딩·AI 교육 콘텐츠를 만들어 온 민지현의 경력, 프로젝트, 학력과 저술 활동을 소개합니다.";
+      : "민지현의 수학교육·컴퓨터교육·AI교육 포트폴리오. 초중등 교육 콘텐츠 개발, Python·AI 강의, RAG 학습 챗봇과 정부과제 경험을 소개합니다.";
     for (const selector of ['meta[name="description"]', 'meta[property="og:description"]', 'meta[name="twitter:description"]']) {
       document.querySelector(selector)?.setAttribute("content", description);
     }
